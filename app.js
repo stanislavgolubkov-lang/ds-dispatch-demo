@@ -12,7 +12,7 @@ const demo=[
 ['DEMO-06','Море','Гуанчжоу','Бельцы','Демо Ритейл','','Анна','Новая','','Хозтовары','Сборный груз','','','','USD',null,null,0,0,0,false]
 ];
 const keys='ref type from to client vendor owner state next cargo packaging bl container vehicle currency sell buy received paid extras docs'.split(' ');
-const seed=()=>demo.map((v,i)=>({...Object.fromEntries(keys.map((k,j)=>[k,v[j]])),id:'demo'+i,via:v[1]==='Море'?'Констанца':'', invoice:i===1?'DEMO-INV-02':'',act:'',note:'',log:[],...(i===4?{actualStart:'2026-12-07',actualUnload:'2026-12-08',registeredDocs:[{id:'demo-cmr',name:'CMR',ref:'DEMO-CMR-05',state:'Проверен',note:''}]}:{})}));
+const seed=()=>demo.map((v,i)=>({...Object.fromEntries(keys.map((k,j)=>[k,v[j]])),id:'demo'+i,via:v[1]==='Море'?'Констанца':'', invoice:i===1?'DEMO-INV-02':'',act:'',note:'',log:[],...(i===1?{actualStart:'2026-12-09',actualUnload:'2026-12-10',customsCleared:'2026-12-09'}:i===3?{actualStart:'2026-11-26',portArrival:'2026-12-07',actualUnload:'2026-12-09',customsCleared:'2026-12-08'}:{}),...(i===4?{actualStart:'2026-12-07',actualUnload:'2026-12-08',registeredDocs:[{id:'demo-cmr',name:'CMR',ref:'DEMO-CMR-05',state:'Проверен',note:''}]}:{})}));
 const storageKey='ds-dispatch-demo-shipments-v1';
 let rows=seed(), lastStored=null;
 try{lastStored=localStorage.getItem(storageKey);if(lastStored){const a=JSON.parse(lastStored);if(Array.isArray(a)&&a.every(x=>x&&typeof x.id==='string'))rows=a;}}catch{}
@@ -873,10 +873,3 @@ function mountDeskClock(){
  refreshOfficeClock();setInterval(refreshOfficeClock,15000);
 }
 
-render();
-
-if(typeof window!=='undefined'){mountDeskNavigation();mountDeskClock();[drawer, $('#print-drawer'), $('#trash-confirm')].forEach(bindBackdropDismiss);}
-if(typeof ResizeObserver==='function'){
- const header=$('.top');
- if(header)new ResizeObserver(entries=>{const h=Math.ceil(entries[0].target.getBoundingClientRect().height);document.documentElement.style.setProperty('--desk-head',h+'px');}).observe(header);
-}
