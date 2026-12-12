@@ -873,3 +873,10 @@ function mountDeskClock(){
  refreshOfficeClock();setInterval(refreshOfficeClock,15000);
 }
 
+render();
+
+if(typeof window!=='undefined'){mountDeskNavigation();mountDeskClock();[drawer, $('#print-drawer'), $('#trash-confirm')].forEach(bindBackdropDismiss);}
+if(typeof ResizeObserver==='function'){
+ const header=$('.top');
+ if(header)new ResizeObserver(entries=>{const h=Math.ceil(entries[0].target.getBoundingClientRect().height);document.documentElement.style.setProperty('--desk-head',h+'px');}).observe(header);
+}
