@@ -1,0 +1,28 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>DS Forward · Диспетчерская · Демо</title><link rel="icon" type="image/png" sizes="48x48" href="favicon.png"><link rel="stylesheet" href="style.css?v=demo1"><script src="app.js?v=demo1" defer></script></head><body>
+<div class="shell">
+<aside class="side" id="workspace-menu"><a class="brand" href="./" aria-label="DS Forward · Диспетчерская"><img src="logo.png" alt="DS Forward" width="520" height="93"></a>
+<div class="side-label">Рабочее пространство</div><nav aria-label="Рабочие разделы"><button type="button" data-page="ship" aria-current="page"><span aria-hidden="true">▤</span> Перевозки</button><button type="button" data-page="payments"><span aria-hidden="true">↔</span> Платежи</button><button type="button" data-page="finance"><span aria-hidden="true">◈</span> Финансы</button><button type="button" data-page="documents"><span aria-hidden="true">▧</span> Документы</button><button type="button" data-page="reports"><span aria-hidden="true">▥</span> Отчёты</button><button type="button" data-page="parties"><span aria-hidden="true">◎</span> Контрагенты</button>
+<button type="button" data-page="tasks"><span aria-hidden="true">◷</span> Контроль</button><button type="button" data-page="trash"><span aria-hidden="true">♲</span> Корзина</button><button type="button" data-page="guide"><span aria-hidden="true">ⓘ</span> О прототипе</button></nav>
+<div class="side-foot"><strong>Тестовый контур</strong><span>Только вымышленные записи</span></div></aside>
+<div class="workspace">
+
+<header class="top"><div class="top-inner">
+<button class="mobile-menu" type="button" aria-label="Рабочие разделы" aria-expanded="false" aria-controls="workspace-menu" data-menu-toggle>☰</button>
+<nav class="mode-tabs" aria-label="Виды перевозок"><button type="button" data-mode="Авто" aria-pressed="true"><span class="mode-compact">Наземка</span><span class="mode-desktop">Наземные перевозки</span></button><button type="button" data-mode="Море" aria-pressed="false"><span class="mode-compact">Морские</span><span class="mode-desktop">Морские перевозки</span></button></nav>
+<button type="button" class="action top-new" data-new aria-label="Добавить перевозку"><span class="new-normal">+ Перевозка</span><span class="new-compact" aria-hidden="true">+ Новая</span></button>
+<div class="desk-fx">
+  <details class="fx-calendar" id="fx-calendar">
+    <summary aria-label="Курсы валют: открыть историю по датам" aria-describedby="desk-fx-values"><span class="desk-rate-values" id="desk-fx-values" role="status" aria-atomic="true"><span>Курсы загружаются…</span></span><span class="fx-chevron" aria-hidden="true">⌄</span></summary>
+    <div class="fx-calendar-card">
+      <label for="desk-fx-date">Курс на дату</label>
+      <div class="fx-date-row"><button type="button" class="sub" id="fx-prev" aria-label="Предыдущий день">‹</button><input id="desk-fx-date" type="date" min="1994-01-01"><button type="button" class="sub" id="fx-next" aria-label="Следующий день">›</button></div>
+      <div class="fx-foot"><button type="button" class="text-action" id="fx-today">Сегодня</button><span class="tip">Курсы условные</span></div>
+      <button class="text-action fx-refresh" type="button" id="fx-retry" hidden>Повторить загрузку</button>
+    </div>
+  </details>
+</div>
+<div class="desk-clock" aria-label="Время Кишинёва"><time id="desk-time">--:--</time><span id="desk-today"></span></div>
+</div></header>
+<div class="desk-back"><button type="button" class="sub" data-nav-back hidden>‹ Назад</button></div><div class="team-bar demo-bar" role="note"><strong>Демо для менеджеров</strong><span>Все данные вымышлены. Не вводите рабочие сведения. Изменения остаются в этом браузере.</span></div>
+<main class="canvas" id="main"></main></div></div>
+<dialog id="drawer" aria-label="Карточка перевозки"><div id="detail"></div></dialog><dialog id="print-drawer" aria-labelledby="print-heading"></dialog><dialog id="trash-confirm" aria-labelledby="trash-heading"></dialog><div id="toast" role="status" aria-live="polite"></div></body></html>
